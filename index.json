@@ -154,7 +154,7 @@
    "name": "hid",
    "kind": "sink",
    "description": "Virtual mouse + keyboard (pynput)",
-   "version": "1.0.0",
+   "version": "1.1.0",
    "entry": "__init__.py",
    "depends": [],
    "python": [
@@ -164,16 +164,16 @@
     "macOS: grant Accessibility to your terminal/IDE (System Settings > Privacy & Security)",
     "Linux: an X11 session, or uinput access for Wayland/headless"
    ],
-   "digest": "b9f3c67440ec1ae38b2e47c6634dcd3435827cae76d3c0b45798a612241b0763",
+   "digest": "5b4b53e38cbf1188324fcb8b6bcaabdb102e65d98ff9eed39c744736430d8f7c",
    "files": [
     {
      "path": "sinks/hid/__init__.py",
-     "sha256": "baf0d86635c45ca855185202e1f5af96cdb9701e19f74385212169920fc22011",
-     "size": 8222
+     "sha256": "d091518f8ff8f7c69b539ac8cf999d942f5239bf69dfad14caa4bd52f927bf45",
+     "size": 9187
     },
     {
      "path": "sinks/hid/module.toml",
-     "sha256": "cc24791fe9e1bd68e4f01c77766146c3882bead8c6a3ef05b6530477129f7f36",
+     "sha256": "3f9f7683db3fd96787b452ab9a6a68d989845d11612baba9ee5ab242f1fbbab7",
      "size": 319
     }
    ]

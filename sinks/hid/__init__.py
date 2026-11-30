@@ -10,8 +10,10 @@ Port semantics
   mouse.btn_back/btn_forward   event gate: >=0.5 held = button down
   key.<name>            event gate: >=0.5 held = key down. <name> is a single
                         character ("a") or a named key ("space", "esc", "enter",
-                        "tab", "shift", "ctrl", "alt", "up", "left", ...). Any
-                        key.<name> works, not just the ones listed as ports.
+                        "tab", "shift", "ctrl", "alt", "up", "left", ...). Every
+                        standard key is listed as a port (letters, digits,
+                        symbols, editing, navigation, modifiers, F1-F12), and
+                        any other key.<name> pynput knows works too.
 
 A freshly pressed key/button is held for at least ``MIN_HOLD_S`` so a one-tick
 debounce pulse still registers in the target application.
@@ -29,11 +31,28 @@ from sinks.base import Sink
 
 MIN_HOLD_S = 0.045
 
-_KEYNAMES = [
-    "space", "enter", "esc", "tab", "backspace", "delete", "shift", "ctrl", "alt",
-    "cmd", "up", "down", "left", "right", "home", "end", "page_up", "page_down",
-    "f1", "f2", "f3", "f4", "f5",
+# Every key on a standard keyboard, listed as a port so it can be patched from
+# the panel: (group, [(name, hint), ...]). Any other key.<name> still works.
+_SYMBOLS = {"`": "backtick", "-": "minus", "=": "equals", "[": "left bracket",
+            "]": "right bracket", "\\": "backslash", ";": "semicolon", "'": "quote",
+            ",": "comma", ".": "period", "/": "slash"}
+_KEY_GROUPS = [
+    ("letters", [(c, "") for c in "abcdefghijklmnopqrstuvwxyz"]),
+    ("digits", [(c, "") for c in "1234567890"]),
+    ("symbols", list(_SYMBOLS.items())),
+    ("editing", [("space", ""), ("enter", ""), ("tab", ""), ("backspace", ""),
+                 ("delete", "forward delete"), ("esc", ""),
+                 ("insert", "not on macOS")]),
+    ("navigation", [("up", ""), ("down", ""), ("left", ""), ("right", ""),
+                    ("home", ""), ("end", ""), ("page_up", ""), ("page_down", "")]),
+    ("modifiers", [("shift", ""), ("shift_r", "right shift"), ("ctrl", ""),
+                   ("ctrl_r", "right ctrl"), ("alt", "option on macOS"),
+                   ("alt_r", "right alt / option"), ("cmd", "command / Windows key"),
+                   ("cmd_r", "right command"), ("caps_lock", "")]),
+    ("function", [(f"f{i}", "") for i in range(1, 13)]),
 ]
+_KEY_PORTS = [PortSpec(f"key.{name}", EVENT, f"key.{name}", f"keys: {group}", hint=hint)
+              for group, keys in _KEY_GROUPS for name, hint in keys]
 
 
 def _on_main_thread(fn, timeout=5.0):
@@ -94,14 +113,8 @@ class MouseKeyboardSink(Sink):
         PortSpec("mouse.middle", EVENT, "mouse.middle", "mouse"),
         PortSpec("mouse.btn_back", EVENT, "mouse.btn_back", "mouse"),
         PortSpec("mouse.btn_forward", EVENT, "mouse.btn_forward", "mouse"),
-        PortSpec("key.space", EVENT, "key.space", "keyboard"),
-        PortSpec("key.esc", EVENT, "key.esc", "keyboard"),
-        PortSpec("key.enter", EVENT, "key.enter", "keyboard"),
-        PortSpec("key.a", EVENT, "key.a", "keyboard"),
-        PortSpec("key.d", EVENT, "key.d", "keyboard"),
-        PortSpec("key.w", EVENT, "key.w", "keyboard"),
-        PortSpec("key.s", EVENT, "key.s", "keyboard"),
-        PortSpec("key.<name>", EVENT, "key.<any>", "keyboard", hint="any key works"),
+        *_KEY_PORTS,
+        PortSpec("key.<name>", EVENT, "key.<any>", "keys: other", hint="any key works"),
     ]
 
     def __init__(self):
