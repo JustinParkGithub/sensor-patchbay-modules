@@ -120,7 +120,7 @@
    "name": "guitar_notes",
    "kind": "source",
    "description": "Guitar notes from the ESP32 tuner (one note name per line over USB serial): a gate per note E2-E6, plus MIDI number, Hz and fret",
-   "version": "1.0.0",
+   "version": "1.0.1",
    "entry": "__init__.py",
    "depends": [],
    "python": [
@@ -131,12 +131,12 @@
     "Linux: user in 'dialout' (or 'uucp') for /dev/ttyUSB* / /dev/ttyACM*",
     "close `pio device monitor` first: only one program can hold the port"
    ],
-   "digest": "9a5631e66c3f1aa4dd43f310597947e7838d933156725123a2a7cdce28e47526",
+   "digest": "917226dc7d273e91b38db1228b9c1802b14a08282b684a60e02a70d42a30d941",
    "files": [
     {
      "path": "sources/guitar_notes/README.md",
-     "sha256": "0977c2c0966650df8a22d07ff51269e7c290903902b183f32a8447887a24e6b8",
-     "size": 2067
+     "sha256": "89b42ca063ee385f402b62c595b23250b666b7ca9e99d7aca25c0817f957e24f",
+     "size": 2352
     },
     {
      "path": "sources/guitar_notes/__init__.py",
@@ -145,7 +145,7 @@
     },
     {
      "path": "sources/guitar_notes/module.toml",
-     "sha256": "13e40554b25e7888fce1768cb1a51e07f6934082716f2efc4f1254cd1a5039d7",
+     "sha256": "ab09ed36ce88a55bfefe7381d4948e1c15d10b6a1ca7b56c0551d3f040b7cf05",
      "size": 517
     }
    ]
@@ -332,7 +332,7 @@
   },
   {
    "name": "guitar-fretboard",
-   "description": "Guitar notes as keys laid out like the neck: each keyboard row is a 12-fret octave of an E string (z-row = low E frets 0-11), each column a fret",
+   "description": "First position as a chord chart: each keyboard column is a string (1 q a z = low E ... 6 y h n = high E), each row a fret (number row = open, then frets 1-3)",
    "requires": [
     {
      "id": "guitar_notes",
@@ -350,8 +350,8 @@
     }
    ],
    "path": "presets/guitar-fretboard.json",
-   "sha256": "26c1bc4a521ee4cd17b3ce4cd459302c15d0d985a658e36c3fd068934bf881fa",
-   "size": 7513
+   "sha256": "ca865aafb6cb65d35643d9e5c333ed612704eaae74384ee1cef9723cb254565a",
+   "size": 3875
   }
  ]
 }

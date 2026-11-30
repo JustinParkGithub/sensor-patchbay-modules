@@ -41,15 +41,18 @@ Only one program can hold the serial port: close `pio device monitor` first.
 
 ## Preset: `guitar-fretboard`
 
-Each keyboard row is a 12-fret octave of an E string, and each column is a
-fret, so the same column is always the same note name:
+The open string and frets 1–3 of every string, laid out like a chord chart:
+each keyboard column is a string, low E on the left, and each row is a fret,
+with the open string on the number row.
 
-| row | notes | keys, frets 0 → 11 |
-|---|---|---|
-| number | E5–D#6 | `1 2 3 4 5 6 7 8 9 0 - =` |
-| top | E4–D#5 | `q w e r t y u i o p [ ]` |
-| home | E3–D#4 | `a s d f g h j k l ; ' enter` |
-| bottom | E2–D#3 | `z x c v b n m , . / shift_r up` |
+| fret | low E | A | D | G | B | high E |
+|---|---|---|---|---|---|---|
+| open | `1` E2 | `2` A2 | `3` D3 | `4` G3 | `5` B3 | `6` E4 |
+| 1 | `q` F2 | `w` A#2 | `e` D#3 | `r` G#3 | `t` C4 | `y` F4 |
+| 2 | `a` F#2 | `s` B2 | `d` E3 | `f` A3 | `g` C#4 | `h` F#4 |
+| 3 | `z` G2 | `x` C3 | `c` F3 | `v` A#3 | `b` D4 | `n` G4 |
 
-E6 (24th fret) is `backspace`. The bottom row has only ten character keys, so
-D3 and D#3 are right Shift and Up.
+The tuner only knows the pitch, not the string, so a pitch that two strings
+share would map to the lower string's key. In standard tuning frets 0–3 never
+overlap, so every key is used. Notes outside the chart (G#2, C#3, F#3, D#4,
+and anything above G4) press nothing.
