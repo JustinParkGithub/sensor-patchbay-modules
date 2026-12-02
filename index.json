@@ -120,7 +120,7 @@
    "name": "guitar_notes",
    "kind": "source",
    "description": "Guitar notes from the ESP32 tuner (one note name per line over USB serial): a gate per note E2-E6, plus MIDI number, Hz and fret",
-   "version": "1.0.1",
+   "version": "1.0.2",
    "entry": "__init__.py",
    "depends": [],
    "python": [
@@ -131,12 +131,12 @@
     "Linux: user in 'dialout' (or 'uucp') for /dev/ttyUSB* / /dev/ttyACM*",
     "close `pio device monitor` first: only one program can hold the port"
    ],
-   "digest": "917226dc7d273e91b38db1228b9c1802b14a08282b684a60e02a70d42a30d941",
+   "digest": "ce7abf4c66baaf4a2d0229cf36541faa4e7aa2eb0aca68f9ea2b33a8f5d878fd",
    "files": [
     {
      "path": "sources/guitar_notes/README.md",
-     "sha256": "89b42ca063ee385f402b62c595b23250b666b7ca9e99d7aca25c0817f957e24f",
-     "size": 2352
+     "sha256": "4a6441d5267ca7b578c4d887832fb04085d122eb257dfeb6275ae700db3ad833",
+     "size": 2436
     },
     {
      "path": "sources/guitar_notes/__init__.py",
@@ -145,7 +145,7 @@
     },
     {
      "path": "sources/guitar_notes/module.toml",
-     "sha256": "ab09ed36ce88a55bfefe7381d4948e1c15d10b6a1ca7b56c0551d3f040b7cf05",
+     "sha256": "8cb15b8c9b27bceb7d1f387f03bd5e470ac41e6843b1f7e8a7e4b2b19a094ee8",
      "size": 517
     }
    ]
@@ -332,7 +332,7 @@
   },
   {
    "name": "guitar-fretboard",
-   "description": "First position as a chord chart: each keyboard column is a string (1 q a z = low E ... 6 y h n = high E), each row a fret (number row = open, then frets 1-3)",
+   "description": "Guitar first position: frets 1-3 run down the keyboard one column per string (q a z = low E ... y h n = high E), the open strings are u i o p j k, A4 / A#4 / B4 / D5 are the arrow keys, and C#6 toggles PANIC",
    "requires": [
     {
      "id": "guitar_notes",
@@ -350,8 +350,8 @@
     }
    ],
    "path": "presets/guitar-fretboard.json",
-   "sha256": "ca865aafb6cb65d35643d9e5c333ed612704eaae74384ee1cef9723cb254565a",
-   "size": 3875
+   "sha256": "ea23ac190bad7929f47317f1bd7bb3ab48d233794b238bc4533c017951263d02",
+   "size": 4710
   }
  ]
 }

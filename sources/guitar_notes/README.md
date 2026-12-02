@@ -41,18 +41,25 @@ Only one program can hold the serial port: close `pio device monitor` first.
 
 ## Preset: `guitar-fretboard`
 
-The open string and frets 1–3 of every string, laid out like a chord chart:
-each keyboard column is a string, low E on the left, and each row is a fret,
-with the open string on the number row.
+Frets 1–3 of every string run down the keyboard like a chord chart, one
+column per string with low E on the left. The open strings sit on the right
+hand, and a few higher notes drive the arrow keys and PANIC.
 
 | fret | low E | A | D | G | B | high E |
 |---|---|---|---|---|---|---|
-| open | `1` E2 | `2` A2 | `3` D3 | `4` G3 | `5` B3 | `6` E4 |
+| open | `u` E2 | `i` A2 | `o` D3 | `p` G3 | `j` B3 | `k` E4 |
 | 1 | `q` F2 | `w` A#2 | `e` D#3 | `r` G#3 | `t` C4 | `y` F4 |
 | 2 | `a` F#2 | `s` B2 | `d` E3 | `f` A3 | `g` C#4 | `h` F#4 |
 | 3 | `z` G2 | `x` C3 | `c` F3 | `v` A#3 | `b` D4 | `n` G4 |
 
+| note | key |
+|---|---|
+| A4 | `left` |
+| A#4 | `down` |
+| B4 | `right` |
+| D5 | `up` |
+| C#6 | PANIC on / off (`sys/panic.toggle`) |
+
 The tuner only knows the pitch, not the string, so a pitch that two strings
 share would map to the lower string's key. In standard tuning frets 0–3 never
-overlap, so every key is used. Notes outside the chart (G#2, C#3, F#3, D#4,
-and anything above G4) press nothing.
+overlap. Notes not listed here press nothing.

@@ -33,7 +33,7 @@ Each module's own README (where it has one) covers its wiring, pairing and ports
 | `controller-air-mouse` | point a motion controller (PlayStation, Switch) to move the cursor. RT clicks, RB right-clicks, the right stick scrolls, a wrist flick is *forward* | `controller`, `hid` |
 | `controller-tilt-keys` | tilt a motion controller for W/A/S/D (20° on, 12° off), A for Space, shake for Esc | `controller`, `hid` |
 | `bend4-mouse-keyboard` | bend fingers to look left/right (mouse), walk forward (W) and jump (Space) | `bend4`, `hid` |
-| `guitar-fretboard` | first position as a chord chart: each keyboard column is a string (`1 q a z` = low E … `6 y h n` = high E), each row a fret (number row = open, then frets 1–3) | `guitar_notes`, `hid` |
+| `guitar-fretboard` | first position: frets 1–3 run down the keyboard, one column per string (`q a z` = low E … `y h n` = high E); open strings are `u i o p j k`; A4 / A#4 / B4 / D5 are the arrow keys; C#6 toggles PANIC | `guitar_notes`, `hid` |
 
 The controller presets cycle to the next preset on the Guide (Xbox / PS / Home)
 button, except `controller-mouse-keyboard`, which uses Back.

@@ -1,6 +1,6 @@
 {
   "name": "guitar-fretboard",
-  "description": "First position as a chord chart: each keyboard column is a string (1 q a z = low E ... 6 y h n = high E), each row a fret (number row = open, then frets 1-3)",
+  "description": "Guitar first position: frets 1-3 run down the keyboard one column per string (q a z = low E ... y h n = high E), the open strings are u i o p j k, A4 / A#4 / B4 / D5 are the arrow keys, and C#6 toggles PANIC",
   "requires": [
     {
       "id": "guitar_notes",
@@ -19,13 +19,6 @@
   ],
   "connections": [
     {
-      "id": "s1_f0",
-      "source": "guitar_notes/note.E2",
-      "sink": "hid/key.1",
-      "enabled": true,
-      "chain": []
-    },
-    {
       "id": "s1_f1",
       "source": "guitar_notes/note.F2",
       "sink": "hid/key.q",
@@ -43,13 +36,6 @@
       "id": "s1_f3",
       "source": "guitar_notes/note.G2",
       "sink": "hid/key.z",
-      "enabled": true,
-      "chain": []
-    },
-    {
-      "id": "s2_f0",
-      "source": "guitar_notes/note.A2",
-      "sink": "hid/key.2",
       "enabled": true,
       "chain": []
     },
@@ -75,13 +61,6 @@
       "chain": []
     },
     {
-      "id": "s3_f0",
-      "source": "guitar_notes/note.D3",
-      "sink": "hid/key.3",
-      "enabled": true,
-      "chain": []
-    },
-    {
       "id": "s3_f1",
       "source": "guitar_notes/note.Ds3",
       "sink": "hid/key.e",
@@ -99,13 +78,6 @@
       "id": "s3_f3",
       "source": "guitar_notes/note.F3",
       "sink": "hid/key.c",
-      "enabled": true,
-      "chain": []
-    },
-    {
-      "id": "s4_f0",
-      "source": "guitar_notes/note.G3",
-      "sink": "hid/key.4",
       "enabled": true,
       "chain": []
     },
@@ -131,13 +103,6 @@
       "chain": []
     },
     {
-      "id": "s5_f0",
-      "source": "guitar_notes/note.B3",
-      "sink": "hid/key.5",
-      "enabled": true,
-      "chain": []
-    },
-    {
       "id": "s5_f1",
       "source": "guitar_notes/note.C4",
       "sink": "hid/key.t",
@@ -159,13 +124,6 @@
       "chain": []
     },
     {
-      "id": "s6_f0",
-      "source": "guitar_notes/note.E4",
-      "sink": "hid/key.6",
-      "enabled": true,
-      "chain": []
-    },
-    {
       "id": "s6_f1",
       "source": "guitar_notes/note.F4",
       "sink": "hid/key.y",
@@ -183,6 +141,83 @@
       "id": "s6_f3",
       "source": "guitar_notes/note.G4",
       "sink": "hid/key.n",
+      "enabled": true,
+      "chain": []
+    },
+    {
+      "id": "c_0615515f",
+      "source": "guitar_notes/note.E2",
+      "sink": "hid/key.u",
+      "enabled": true,
+      "chain": []
+    },
+    {
+      "id": "c_bf89eed1",
+      "source": "guitar_notes/note.A2",
+      "sink": "hid/key.i",
+      "enabled": true,
+      "chain": []
+    },
+    {
+      "id": "c_cc09047e",
+      "source": "guitar_notes/note.D3",
+      "sink": "hid/key.o",
+      "enabled": true,
+      "chain": []
+    },
+    {
+      "id": "c_f01a04a7",
+      "source": "guitar_notes/note.G3",
+      "sink": "hid/key.p",
+      "enabled": true,
+      "chain": []
+    },
+    {
+      "id": "c_031dd40d",
+      "source": "guitar_notes/note.B3",
+      "sink": "hid/key.j",
+      "enabled": true,
+      "chain": []
+    },
+    {
+      "id": "c_7008900c",
+      "source": "guitar_notes/note.E4",
+      "sink": "hid/key.k",
+      "enabled": true,
+      "chain": []
+    },
+    {
+      "id": "c_fcfbcb23",
+      "source": "guitar_notes/note.D5",
+      "sink": "hid/key.up",
+      "enabled": true,
+      "chain": []
+    },
+    {
+      "id": "c_39c285fe",
+      "source": "guitar_notes/note.A4",
+      "sink": "hid/key.left",
+      "enabled": true,
+      "chain": []
+    },
+    {
+      "id": "c_1289fe1c",
+      "source": "guitar_notes/note.As4",
+      "sink": "hid/key.down",
+      "enabled": true,
+      "chain": []
+    },
+    {
+      "id": "c_ec77aeef",
+      "source": "guitar_notes/note.B4",
+      "sink": "hid/key.right",
+      "enabled": true,
+      "chain": []
+    },
+    {
+      "id": "c_2da5d023",
+      "source": "guitar_notes/note.Cs6",
+      "sink": "sys/panic.toggle",
       "enabled": true,
       "chain": []
     }
