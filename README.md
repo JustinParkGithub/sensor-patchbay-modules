@@ -34,7 +34,7 @@ Each module's own README (where it has one) covers its wiring, pairing and ports
 | `controller-air-mouse` | point a motion controller (PlayStation, Switch) to move the cursor. RT clicks, RB right-clicks, the right stick scrolls, a wrist flick is *forward* | `controller`, `hid` |
 | `controller-tilt-keys` | tilt a motion controller for W/A/S/D (20° on, 12° off), A for Space, shake for Esc | `controller`, `hid` |
 | `bend4-mouse-keyboard` | bend fingers to look left/right (mouse), walk forward (W) and jump (Space) | `bend4`, `hid` |
-| `glove-mouse` | move your hand to move the cursor; bend fingers (each a Schmitt on/off switch) to left-click (bend.0), right-click (bend.1), scroll up (bend.2) and scroll down (bend.3) | `glove`, `hid` |
+| `glove-mouse` | move your hand to move the cursor. Bend all four fingers to left-click, `bend.2`+`bend.3` to right-click, and hold `bend.0`+`bend.1` while tilting your hand up/down to scroll (the cursor holds still while `bend.0` or `bend.1` is bent) | `glove`, `hid` |
 | `guitar-fretboard` | first position: frets 1–3 run down the keyboard, one column per string (`q a z` = low E … `y h n` = high E); open strings are `u i o p j k`; A4 / A#4 / B4 / D5 are the arrow keys; C#6 toggles PANIC | `guitar_notes`, `hid` |
 
 The controller presets cycle to the next preset on the Guide (Xbox / PS / Home)

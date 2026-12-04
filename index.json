@@ -361,7 +361,7 @@
   },
   {
    "name": "glove-mouse",
-   "description": "Glove as a mouse: move your hand to move the cursor; bend fingers to left-click, right-click and scroll",
+   "description": "Glove as a mouse: move your hand to move the cursor; bend all fingers to left-click, fingers 2+3 to right-click, fingers 0+1 and tilt to scroll",
    "requires": [
     {
      "id": "glove",
@@ -379,8 +379,8 @@
     }
    ],
    "path": "presets/glove-mouse.json",
-   "sha256": "b9816bcd0d33d52f91fa823267cafc48da29649d5fbf6922a4ad0616933ad7e0",
-   "size": 2570
+   "sha256": "967be5c206809a1fc9e76ac0957eced849399949d55793678614d80547059005",
+   "size": 4651
   },
   {
    "name": "guitar-fretboard",
