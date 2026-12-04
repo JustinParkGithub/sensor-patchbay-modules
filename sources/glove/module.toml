@@ -1,0 +1,8 @@
+kind = "source"
+description = "Custom glove: four flex sensors plus a Kalman-filtered gyro (bias-corrected) over USB serial"
+version = "1.0.0"
+python = ["pyserial>=3.5"]
+system = [
+  "flash the combined glove firmware (11-value CSV frames at 115200)",
+  "Linux: your user in the `dialout` group for serial access",
+]

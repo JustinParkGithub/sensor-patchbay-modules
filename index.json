@@ -117,6 +117,34 @@
    ]
   },
   {
+   "name": "glove",
+   "kind": "source",
+   "description": "Custom glove: four flex sensors plus a Kalman-filtered gyro (bias-corrected) over USB serial",
+   "version": "1.0.0",
+   "entry": "__init__.py",
+   "depends": [],
+   "python": [
+    "pyserial>=3.5"
+   ],
+   "system": [
+    "flash the combined glove firmware (11-value CSV frames at 115200)",
+    "Linux: your user in the `dialout` group for serial access"
+   ],
+   "digest": "d1c26f24f72b7d0cf53553613b06544ddf1281cbd515ee53b0ee4226cd95db30",
+   "files": [
+    {
+     "path": "sources/glove/__init__.py",
+     "sha256": "9675d367e273bfff9a57c25b37c2879337e39c97377c48ffe993cbcfd971b72c",
+     "size": 20236
+    },
+    {
+     "path": "sources/glove/module.toml",
+     "sha256": "4b61dc474c55c6e5dd74e6f6035dbe621ee1ae6f4a7b86d184e1c412a25474b2",
+     "size": 317
+    }
+   ]
+  },
+  {
    "name": "guitar_notes",
    "kind": "source",
    "description": "Guitar notes from the ESP32 tuner (one note name per line over USB serial): a gate per note E2-E6, plus MIDI number, Hz and fret",
@@ -329,6 +357,29 @@
    "path": "presets/controller-tilt-keys.json",
    "sha256": "ceab1a50122ed59c4b6f4c7b8e0acf838a0cea9401b11236fd8660ea6bdbf4f0",
    "size": 2278
+  },
+  {
+   "name": "glove-mouse",
+   "description": "Glove as a mouse: move your hand to move the cursor; bend fingers to left-click, right-click and scroll",
+   "requires": [
+    {
+     "id": "glove",
+     "kind": "source",
+     "types": [
+      "glove"
+     ]
+    },
+    {
+     "id": "hid",
+     "kind": "sink",
+     "types": [
+      "hid"
+     ]
+    }
+   ],
+   "path": "presets/glove-mouse.json",
+   "sha256": "b9816bcd0d33d52f91fa823267cafc48da29649d5fbf6922a4ad0616933ad7e0",
+   "size": 2570
   },
   {
    "name": "guitar-fretboard",

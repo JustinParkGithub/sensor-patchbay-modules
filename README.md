@@ -17,6 +17,7 @@ installs the modules it uses.
 |---|---|---|
 | `controller` | source | any game controller via SDL2: Xbox, PlayStation (DualShock 4, DualSense), Switch Pro and Joy-Cons, 8BitDo, Steam, generic DInput. Motion (gyro, accelerometer, tilt) and touchpad where the pad has them. [README](sources/controller/README.md) |
 | `bend4` | source | Arduino Nano (RP2040 Connect) + four flex sensors and a pushbutton (`button` gate) over USB serial (sketch in `firmware/`) |
+| `glove` | source | custom glove over USB serial: four flex sensors (`bend.0`–`bend.3`, `bend.max`) and a Kalman-filtered, bias-corrected gyro (`move.x/y/z`, deg/s). Needs the combined glove firmware (11-value CSV at 115200) |
 | `guitar_notes` | source | ESP32 guitar tuner over USB serial: a gate per note E2–E6, plus MIDI number, Hz and fret. [README](sources/guitar_notes/README.md) |
 | `cv` | source | webcam hand tracking (OpenCV + MediaPipe). [README](sources/cv/README.md) |
 | `hid` | sink | virtual mouse + keyboard (pynput) |
@@ -33,6 +34,7 @@ Each module's own README (where it has one) covers its wiring, pairing and ports
 | `controller-air-mouse` | point a motion controller (PlayStation, Switch) to move the cursor. RT clicks, RB right-clicks, the right stick scrolls, a wrist flick is *forward* | `controller`, `hid` |
 | `controller-tilt-keys` | tilt a motion controller for W/A/S/D (20° on, 12° off), A for Space, shake for Esc | `controller`, `hid` |
 | `bend4-mouse-keyboard` | bend fingers to look left/right (mouse), walk forward (W) and jump (Space) | `bend4`, `hid` |
+| `glove-mouse` | move your hand to move the cursor; bend fingers (each a Schmitt on/off switch) to left-click (bend.0), right-click (bend.1), scroll up (bend.2) and scroll down (bend.3) | `glove`, `hid` |
 | `guitar-fretboard` | first position: frets 1–3 run down the keyboard, one column per string (`q a z` = low E … `y h n` = high E); open strings are `u i o p j k`; A4 / A#4 / B4 / D5 are the arrow keys; C#6 toggles PANIC | `guitar_notes`, `hid` |
 
 The controller presets cycle to the next preset on the Guide (Xbox / PS / Home)
