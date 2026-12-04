@@ -72,17 +72,22 @@ per part of the pad, open string and frets 1–3:
 
 | string | open | fret 1 | fret 2 | fret 3 |
 |---|---|---|---|---|
-| low E: D-pad | ↑ `up` | ↓ `down` | ← `left` | → `right` |
+| low E: mouse | ↑ | ↓ | ← | → |
 | A: left stick | `w` | `s` | `a` | `d` |
 | D: left shoulder | L1 `q` | L2 `1` | L3 `f` | — |
 | G: middle | Share `tab` | Options `enter` | Touchpad `t` | — |
 | B: right shoulder | R1 `e` | R2 `3` | R3 `r` | — |
 | high E: face | △ `i` | ○ `l` | × `k` | □ `j` |
 
+The low E string moves the mouse instead of pressing keys: each pluck
+nudges the cursor about 160 px (600 px/s for the note's gate plus a 150 ms
+`hold`). Tune the distance with the `scale` and `hold` nodes on those four
+cables.
+
 Frets 0–3 hold 24 distinct pitches in standard tuning, so no two buttons share
 one. Higher frets would (fret 5 is the next string's open note). The tuner can
 still read a low note an octave up, and seven mapped notes have a mapped octave
-(E2 ↑ / E3 L3, G2 → / G3 Share, A2 W / A3 Touchpad, B2 A / B3 R1, C3 D / C4 R2,
+(E2 mouse ↑ / E3 L3, G2 mouse → / G3 Share, A2 W / A3 Touchpad, B2 A / B3 R1, C3 D / C4 R2,
 E3 L3 / E4 △, G3 Share / G4 □): if one misfires, move it to a free spot
 (F3, A#3 or D4).
 

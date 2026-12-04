@@ -1,6 +1,6 @@
 {
   "name": "guitar-ps4",
-  "description": "Guitar as a PS4-style pad on the keyboard, first position (open + frets 1-3): low E = D-pad (arrows), A = left stick (WASD), D = L1/L2/L3 (q 1 f), G = Share/Options/Touchpad (tab enter t), B = R1/R2/R3 (e 3 r), high E = triangle/circle/cross/square (i l k j)",
+  "description": "Guitar as a PS4-style pad on the keyboard, first position (open + frets 1-3): low E = mouse up/down/left/right, A = left stick (WASD), D = L1/L2/L3 (q 1 f), G = Share/Options/Touchpad (tab enter t), B = R1/R2/R3 (e 3 r), high E = triangle/circle/cross/square (i l k j)",
   "requires": [
     {
       "id": "guitar_notes",
@@ -19,32 +19,84 @@
   ],
   "connections": [
     {
-      "id": "dpad_up",
+      "id": "mouse_up",
       "source": "guitar_notes/note.E2",
-      "sink": "hid/key.up",
+      "sink": "hid/mouse.dy",
       "enabled": true,
-      "chain": []
+      "chain": [
+        {
+          "type": "hold",
+          "params": {
+            "ms": 150.0
+          }
+        },
+        {
+          "type": "scale",
+          "params": {
+            "factor": -600.0
+          }
+        }
+      ]
     },
     {
-      "id": "dpad_down",
+      "id": "mouse_down",
       "source": "guitar_notes/note.F2",
-      "sink": "hid/key.down",
+      "sink": "hid/mouse.dy",
       "enabled": true,
-      "chain": []
+      "chain": [
+        {
+          "type": "hold",
+          "params": {
+            "ms": 150.0
+          }
+        },
+        {
+          "type": "scale",
+          "params": {
+            "factor": 600.0
+          }
+        }
+      ]
     },
     {
-      "id": "dpad_left",
+      "id": "mouse_left",
       "source": "guitar_notes/note.Fs2",
-      "sink": "hid/key.left",
+      "sink": "hid/mouse.dx",
       "enabled": true,
-      "chain": []
+      "chain": [
+        {
+          "type": "hold",
+          "params": {
+            "ms": 150.0
+          }
+        },
+        {
+          "type": "scale",
+          "params": {
+            "factor": -600.0
+          }
+        }
+      ]
     },
     {
-      "id": "dpad_right",
+      "id": "mouse_right",
       "source": "guitar_notes/note.G2",
-      "sink": "hid/key.right",
+      "sink": "hid/mouse.dx",
       "enabled": true,
-      "chain": []
+      "chain": [
+        {
+          "type": "hold",
+          "params": {
+            "ms": 150.0
+          }
+        },
+        {
+          "type": "scale",
+          "params": {
+            "factor": 600.0
+          }
+        }
+      ]
     },
     {
       "id": "ls_up",
