@@ -63,3 +63,26 @@ hand, and a few higher notes drive the arrow keys and PANIC.
 The tuner only knows the pitch, not the string, so a pitch that two strings
 share would map to the lower string's key. In standard tuning frets 0–3 never
 overlap. Notes not listed here press nothing.
+
+## Preset: `guitar-ps4`
+
+The guitar as a PS4-style controller on the keyboard, for games and emulators
+that take keyboard input (no virtual gamepad appears to the system). One string
+per part of the pad, open string and frets 1–3:
+
+| string | open | fret 1 | fret 2 | fret 3 |
+|---|---|---|---|---|
+| low E: D-pad | ↑ `up` | ↓ `down` | ← `left` | → `right` |
+| A: left stick | `w` | `s` | `a` | `d` |
+| D: left shoulder | L1 `q` | L2 `1` | L3 `f` | — |
+| G: middle | Share `tab` | Options `enter` | Touchpad `t` | — |
+| B: right shoulder | R1 `e` | R2 `3` | R3 `r` | — |
+| high E: face | △ `i` | ○ `l` | × `k` | □ `j` |
+
+Frets 0–3 hold 24 distinct pitches in standard tuning, so no two buttons share
+one. Higher frets would (fret 5 is the next string's open note). The tuner can
+still read a low note an octave up, and seven mapped notes have a mapped octave
+(E2 ↑ / E3 L3, G2 → / G3 Share, A2 W / A3 Touchpad, B2 A / B3 R1, C3 D / C4 R2,
+E3 L3 / E4 △, G3 Share / G4 □): if one misfires, move it to a free spot
+(F3, A#3 or D4).
+

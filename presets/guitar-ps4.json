@@ -1,0 +1,169 @@
+{
+  "name": "guitar-ps4",
+  "description": "Guitar as a PS4-style pad on the keyboard, first position (open + frets 1-3): low E = D-pad (arrows), A = left stick (WASD), D = L1/L2/L3 (q 1 f), G = Share/Options/Touchpad (tab enter t), B = R1/R2/R3 (e 3 r), high E = triangle/circle/cross/square (i l k j)",
+  "requires": [
+    {
+      "id": "guitar_notes",
+      "kind": "source",
+      "types": [
+        "guitar_notes"
+      ]
+    },
+    {
+      "id": "hid",
+      "kind": "sink",
+      "types": [
+        "hid"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "dpad_up",
+      "source": "guitar_notes/note.E2",
+      "sink": "hid/key.up",
+      "enabled": true,
+      "chain": []
+    },
+    {
+      "id": "dpad_down",
+      "source": "guitar_notes/note.F2",
+      "sink": "hid/key.down",
+      "enabled": true,
+      "chain": []
+    },
+    {
+      "id": "dpad_left",
+      "source": "guitar_notes/note.Fs2",
+      "sink": "hid/key.left",
+      "enabled": true,
+      "chain": []
+    },
+    {
+      "id": "dpad_right",
+      "source": "guitar_notes/note.G2",
+      "sink": "hid/key.right",
+      "enabled": true,
+      "chain": []
+    },
+    {
+      "id": "ls_up",
+      "source": "guitar_notes/note.A2",
+      "sink": "hid/key.w",
+      "enabled": true,
+      "chain": []
+    },
+    {
+      "id": "ls_down",
+      "source": "guitar_notes/note.As2",
+      "sink": "hid/key.s",
+      "enabled": true,
+      "chain": []
+    },
+    {
+      "id": "ls_left",
+      "source": "guitar_notes/note.B2",
+      "sink": "hid/key.a",
+      "enabled": true,
+      "chain": []
+    },
+    {
+      "id": "ls_right",
+      "source": "guitar_notes/note.C3",
+      "sink": "hid/key.d",
+      "enabled": true,
+      "chain": []
+    },
+    {
+      "id": "l1",
+      "source": "guitar_notes/note.D3",
+      "sink": "hid/key.q",
+      "enabled": true,
+      "chain": []
+    },
+    {
+      "id": "l2",
+      "source": "guitar_notes/note.Ds3",
+      "sink": "hid/key.1",
+      "enabled": true,
+      "chain": []
+    },
+    {
+      "id": "l3",
+      "source": "guitar_notes/note.E3",
+      "sink": "hid/key.f",
+      "enabled": true,
+      "chain": []
+    },
+    {
+      "id": "share",
+      "source": "guitar_notes/note.G3",
+      "sink": "hid/key.tab",
+      "enabled": true,
+      "chain": []
+    },
+    {
+      "id": "options",
+      "source": "guitar_notes/note.Gs3",
+      "sink": "hid/key.enter",
+      "enabled": true,
+      "chain": []
+    },
+    {
+      "id": "touchpad",
+      "source": "guitar_notes/note.A3",
+      "sink": "hid/key.t",
+      "enabled": true,
+      "chain": []
+    },
+    {
+      "id": "r1",
+      "source": "guitar_notes/note.B3",
+      "sink": "hid/key.e",
+      "enabled": true,
+      "chain": []
+    },
+    {
+      "id": "r2",
+      "source": "guitar_notes/note.C4",
+      "sink": "hid/key.3",
+      "enabled": true,
+      "chain": []
+    },
+    {
+      "id": "r3",
+      "source": "guitar_notes/note.Cs4",
+      "sink": "hid/key.r",
+      "enabled": true,
+      "chain": []
+    },
+    {
+      "id": "triangle",
+      "source": "guitar_notes/note.E4",
+      "sink": "hid/key.i",
+      "enabled": true,
+      "chain": []
+    },
+    {
+      "id": "circle",
+      "source": "guitar_notes/note.F4",
+      "sink": "hid/key.l",
+      "enabled": true,
+      "chain": []
+    },
+    {
+      "id": "cross",
+      "source": "guitar_notes/note.Fs4",
+      "sink": "hid/key.k",
+      "enabled": true,
+      "chain": []
+    },
+    {
+      "id": "square",
+      "source": "guitar_notes/note.G4",
+      "sink": "hid/key.j",
+      "enabled": true,
+      "chain": []
+    }
+  ]
+}
