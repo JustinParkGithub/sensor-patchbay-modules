@@ -17,7 +17,7 @@ installs the modules it uses.
 |---|---|---|
 | `controller` | source | any game controller via SDL2: Xbox, PlayStation (DualShock 4, DualSense), Switch Pro and Joy-Cons, 8BitDo, Steam, generic DInput. Motion (gyro, accelerometer, tilt) and touchpad where the pad has them. [README](sources/controller/README.md) |
 | `bend4` | source | Arduino Nano (RP2040 Connect) + four flex sensors and a pushbutton (`button` gate) over USB serial (sketch in `firmware/`) |
-| `glove` | source | custom glove over USB serial: four flex sensors (`bend.0`–`bend.3`, `bend.max`) and a Kalman-filtered, bias-corrected gyro (`move.x/y/z`, deg/s). Bends calibrate their zero from the first 3 s of data, so hold your hand flat on connect. Needs the combined glove firmware (11-value CSV at 115200) |
+| `glove` | source | custom glove over USB serial: four flex sensors (`bend.0`–`bend.3`, `bend.max`) and a Kalman-filtered, bias-corrected gyro (`move.x/y/z`, deg/s). Set `bend0_zero`–`bend3_zero` to each sensor's raw reading with the hand flat. Needs the combined glove firmware (11-value CSV at 115200) |
 | `guitar_notes` | source | ESP32 guitar tuner over USB serial: a gate per note E2–E6, plus MIDI number, Hz and fret. [README](sources/guitar_notes/README.md) |
 | `cv` | source | webcam hand tracking (OpenCV + MediaPipe). [README](sources/cv/README.md) |
 | `hid` | sink | virtual mouse + keyboard (pynput) |
