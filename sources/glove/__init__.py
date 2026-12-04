@@ -36,10 +36,10 @@ GRAVITY_TOLERANCE = 0.15  # Allowed deviation from 1g for stationary check
 BIAS_ALPHA = 0.01  # Adaptation rate for slow gyro bias drift
 
 PORTS = [
-    PortSpec("bend.0", SCALAR, "bend.0 (A0)", "flex", "", "0 flat (bendN_zero) .. 1 fully bent"),
-    PortSpec("bend.1", SCALAR, "bend.1 (A1)", "flex", "", "0 flat (bendN_zero) .. 1 fully bent"),
-    PortSpec("bend.2", SCALAR, "bend.2 (A2)", "flex", "", "0 flat (bendN_zero) .. 1 fully bent"),
-    PortSpec("bend.3", SCALAR, "bend.3 (A3)", "flex", "", "0 flat (bendN_zero) .. 1 fully bent"),
+    PortSpec("bend.0", SCALAR, "bend.0 (A0)", "flex", "", "0 flat .. 1 fully bent"),
+    PortSpec("bend.1", SCALAR, "bend.1 (A1)", "flex", "", "0 flat .. 1 fully bent"),
+    PortSpec("bend.2", SCALAR, "bend.2 (A2)", "flex", "", "0 flat .. 1 fully bent"),
+    PortSpec("bend.3", SCALAR, "bend.3 (A3)", "flex", "", "0 flat .. 1 fully bent"),
     PortSpec("bend.max", SCALAR, "bend.max", "derived", "", "most-bent of the four channels"),
     PortSpec("move.x", SCALAR, "move.x", "imu", "deg/s", "Kalman-filtered gyro x rate (bias-corrected, deadzoned)"),
     PortSpec("move.y", SCALAR, "move.y", "imu", "deg/s", "Kalman-filtered gyro y rate (bias-corrected, deadzoned)"),
@@ -48,20 +48,6 @@ PORTS = [
 
 ADC_MAX = 1023.0          # 10-bit ADC full scale
 N_CHANNELS = 4            # A0, A1, A2, A3
-
-# Bend baseline: set bend0_zero..bend3_zero to each channel's raw reading with
-# the hand flat. A channel with a zero reads |raw - zero| / BEND_SPAN (clamped
-# to 0..1), so it works whichever way the sensor's divider swings when bent.
-# A channel without one reads raw / 1023.
-BEND_SPAN = 200.0         # raw ADC counts from flat to fully bent
-MIN_AUTOSCALE_SPAN = 30.0 # autoscale never divides by less (keeps noise near 0)
-
-
-def _opt_float(v):
-    """Coerce a CLI/UI arg to float, or None when it's left empty."""
-    if v is None or (isinstance(v, str) and not v.strip()):
-        return None
-    return float(v)
 
 
 def _as_bool(v) -> bool:
@@ -127,16 +113,9 @@ class KalmanGlove(Source):
                  "help": "serial device; auto-detected if omitted"},
         "baud": {"default": BAUD_RATE, "type": int,
                  "help": "must match Serial.begin() in the sketch"},
-        **{f"bend{i}_zero": {"default": None, "type": _opt_float,
-                             "help": f"raw ADC reading of A{i} with the hand flat; "
-                                     "empty = read raw/1023"}
-           for i in range(N_CHANNELS)},
-        "bend_span": {"default": BEND_SPAN, "type": float,
-                      "help": "raw ADC counts from a channel's zero to fully bent"},
         "autoscale": {"default": False, "type": _as_bool,
-                      "help": "scale each bend channel by the range seen so far: "
-                              "the largest deviation from its zero, or its min/max "
-                              "if it has no zero (instead of bend_span or 1023)"},
+                      "help": "map each bend channel to 0..1 from the min/max "
+                              "seen so far (else raw/1023)"},
         # Kalman filter tuning (shared by all three gyro axes)
         "q_rate": {"default": Q_RATE, "type": float,
                    "help": "process noise variance for angular velocity"},
@@ -156,8 +135,6 @@ class KalmanGlove(Source):
     }
 
     def __init__(self, port=None, baud=BAUD_RATE, autoscale=False,
-                 bend0_zero=None, bend1_zero=None, bend2_zero=None,
-                 bend3_zero=None, bend_span=BEND_SPAN,
                  q_rate=Q_RATE, q_accel=Q_ACCEL, r_meas=R_MEAS,
                  deadzone=DEADZONE, stationary_thresh=STATIONARY_GYRO_THRESH,
                  gravity_tol=GRAVITY_TOLERANCE, bias_alpha=BIAS_ALPHA):
@@ -168,12 +145,8 @@ class KalmanGlove(Source):
         self._ok = False
         self._lock = threading.Lock()
         self._latest = {p.id: 0.0 for p in self.PORTS}
-        self._zero = [_opt_float(z) for z in
-                      (bend0_zero, bend1_zero, bend2_zero, bend3_zero)]
-        self._bend_span = max(1.0, float(bend_span))
-        self._min = [None] * N_CHANNELS   # autoscale range, channels without a zero
+        self._min = [None] * N_CHANNELS   # per-channel running range for autoscale
         self._max = [None] * N_CHANNELS
-        self._max_dev = [MIN_AUTOSCALE_SPAN] * N_CHANNELS  # autoscale, with a zero
         self._stop = threading.Event()
         self._thread = None
         self._frames = 0        # valid 4-int frames parsed since start
@@ -268,14 +241,7 @@ class KalmanGlove(Source):
             pass  # keep retrying on the next loop iteration
 
     def _normalise(self, i: int, raw: int) -> float:
-        """Map one channel's raw ADC count to 0 (flat) .. 1 (fully bent)."""
-        zero = self._zero[i]
-        if zero is not None:
-            dev = abs(raw - zero)
-            if self._autoscale:
-                self._max_dev[i] = max(self._max_dev[i], dev)
-                return dev / self._max_dev[i]
-            return min(1.0, dev / self._bend_span)
+        """Map one channel's raw ADC count to 0..1."""
         if not self._autoscale:
             return raw / ADC_MAX
         lo, hi = self._min[i], self._max[i]

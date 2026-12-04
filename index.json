@@ -120,7 +120,7 @@
    "name": "glove",
    "kind": "source",
    "description": "Custom glove: four flex sensors plus a Kalman-filtered gyro (bias-corrected) over USB serial",
-   "version": "1.2.0",
+   "version": "1.3.0",
    "entry": "__init__.py",
    "depends": [],
    "python": [
@@ -130,16 +130,16 @@
     "flash the combined glove firmware (11-value CSV frames at 115200)",
     "Linux: your user in the `dialout` group for serial access"
    ],
-   "digest": "8bb9732392ac1900597bb969677b3635f2add63a0a1129adcac47bc66cc2180a",
+   "digest": "6f795cd64baf3beac8e2efe7a291eb0fda5691ea3d7c084293d26a0f5969e280",
    "files": [
     {
      "path": "sources/glove/__init__.py",
-     "sha256": "ae40d55ac61fcd930538141dec870d855001729d5ba19f445bc0397468627304",
-     "size": 22094
+     "sha256": "9675d367e273bfff9a57c25b37c2879337e39c97377c48ffe993cbcfd971b72c",
+     "size": 20236
     },
     {
      "path": "sources/glove/module.toml",
-     "sha256": "c33d7b35c6ef7ab46aa2e610f6a0ea6d6b2f9a6bf44ebbf3ec2837c5932e83eb",
+     "sha256": "bb1a0a382d249e4d382511c7c98ef101af25a46f2810ec7b172cb80d84dce9cd",
      "size": 317
     }
    ]
