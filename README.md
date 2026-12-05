@@ -37,7 +37,7 @@ Each module's own README (where it has one) covers its wiring, pairing and ports
 | `glove-mouse` | move your hand to move the cursor. Bend all four fingers to left-click, `bend.2`+`bend.3` to right-click, and hold `bend.0`+`bend.1` while tilting your hand up/down to scroll (the cursor holds still while `bend.0` or `bend.1` is bent) | `glove`, `hid` |
 | `guitar-fretboard` | first position: frets 1–3 run down the keyboard, one column per string (`q a z` = low E … `y h n` = high E); open strings are `u i o p j k`; A4 / A#4 / B4 / D5 are the arrow keys; C#6 toggles PANIC | `guitar_notes`, `hid` |
 | `guitar-ps4` | guitar as a PS4-style pad on the keyboard, first position: low E = mouse up/down/left/right, A = left stick (WASD), D = L1/L2/L3, G = Share/Options/Touchpad, B = R1/R2/R3, high E = △○×□ (`i l k j`) | `guitar_notes`, `hid` |
-| `guitar-freaks` | Guitar Freaks in DuckStation: each open-position note presses its fret keys and picks (`j k l` = R/G/B, `n` = pick). E2 open, A2 R, D3 G, G3 B, B3 R+G, E4 G+B, C4 R+B, F4 R+G+B; E5 (12th fret high E) wails (`m`). Low E frets 1–4 are left/down/up/right (arrow keys); A string frets 1–2 are Start (Enter) and Select (Backspace). Bind those keys in DuckStation as below | `guitar_notes`, `hid` |
+| `guitar-freaks` | Guitar Freaks in DuckStation: each open-position note presses its fret keys and picks (`q` = R, `1` = G, Right arrow = B, `j` = pick). E2 open, A2 R, D3 G, G3 B, B3 R+G, E4 G+B, C4 R+B, F4 R+G+B; E5 (12th fret high E) wails (`e` + `3`). Low E frets 1–4 are left/down/up/right (arrow keys); A string frets 1–2 are Start (Enter) and Select (Backspace). Keys listed below | `guitar_notes`, `hid` |
 
 The controller presets cycle to the next preset on the Guide (Xbox / PS / Home)
 button, except `controller-mouse-keyboard`, which uses Back.
@@ -48,27 +48,22 @@ patch panel and **Save as** your own preset.
 
 ### `guitar-freaks` in DuckStation
 
-Guitar Freaks reads the pick from the right analog stick, so set Port 1 to
-**Analog Controller (DualShock)**, not Digital Controller, and turn on
-**Force Analog Mode on Reset** (or press Analog once the game is running). Then
-bind the preset's keys:
+The preset presses these keys. Bind each one in DuckStation's controller
+settings to the PS1 button the game uses for that input:
 
-| key | game input | DuckStation binding |
+| key | game input | note played |
 |---|---|---|
-| `n` | pick | Right Stick Down (Up should also work) |
-| `j` | R (red) | L2 |
-| `k` | G (green) | L1 |
-| `l` | B (blue) | Circle (any face button should work) |
-| `m` | wail | both R1 and R2 |
-| ← ↓ ↑ → | movement (low E frets 1–4: F2 F#2 G2 G#2) | D-pad Left/Down/Up/Right; also Left Stick if the D-pad doesn't move the menu cursor |
-| Enter | Start (A string fret 1, A#2) | Start |
-| Backspace | Select (A string fret 2, B2) | Select |
+| `j` | pick | every gameplay note (E2 A2 D3 G3 B3 E4 C4 F4) |
+| `q` | R (red) | A2, B3, C4, F4 |
+| `1` | G (green) | D3, B3, E4, F4 |
+| Right arrow | B (blue) | G3, E4, C4, F4 |
+| `e` and `3` | wail (both at once) | E5 |
+| ← ↓ ↑ → | movement | F2, F#2, G2, G#2 (low E frets 1–4) |
+| Enter | Start | A#2 (A string fret 1) |
+| Backspace | Select | B2 (A string fret 2) |
 
-This layout comes from
-[PSX Data Center's listing](https://psxdatacenter.com/games/J/G/SLPM-86265.html)
-for the 1999 PS1 release and hasn't been checked against the manual, so try it
-in practice mode first. Clear any DuckStation default bindings or hotkeys on
-`j k l n m`, the arrow keys, Enter and Backspace before you bind them.
+Blue and movement-right share the Right arrow, so in menus a note that uses
+blue also moves the cursor right. Clear any DuckStation hotkeys on these keys.
 
 ---
 
