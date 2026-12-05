@@ -1,6 +1,6 @@
 {
   "name": "guitar-freaks",
-  "description": "Guitar Freaks in DuckStation: each open-position note presses a fret pattern and picks. Keys: R=j G=k B=l pick=n wail=m. E2 open pick, A2 R, D3 G, G3 B, B3 R+G, E4 G+B, C4 R+B, F4 R+G+B; E5 (12th fret high E) wails. Bind j k l n m in DuckStation's controller settings.",
+  "description": "Guitar Freaks in DuckStation: each open-position note presses its fret keys and picks. Keys: R=j G=k B=l pick=n wail=m. E2 open pick, A2 R, D3 G, G3 B, B3 R+G, E4 G+B, C4 R+B, F4 R+G+B; E5 (12th fret high E) wails. Low E frets 1-4 (F2 F#2 G2 G#2) are left/down/up/right (arrow keys); A string frets 1-2 are Start (A#2, Enter) and Select (B2, Backspace). Bind these keys in DuckStation's controller settings.",
   "requires": [
     {
       "id": "guitar_notes",
@@ -308,6 +308,90 @@
           "type": "hold",
           "params": {
             "ms": 300.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "nav_left",
+      "source": "guitar_notes/note.F2",
+      "sink": "hid/key.left",
+      "enabled": true,
+      "chain": [
+        {
+          "type": "hold",
+          "params": {
+            "ms": 100.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "nav_down",
+      "source": "guitar_notes/note.Fs2",
+      "sink": "hid/key.down",
+      "enabled": true,
+      "chain": [
+        {
+          "type": "hold",
+          "params": {
+            "ms": 100.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "nav_up",
+      "source": "guitar_notes/note.G2",
+      "sink": "hid/key.up",
+      "enabled": true,
+      "chain": [
+        {
+          "type": "hold",
+          "params": {
+            "ms": 100.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "nav_right",
+      "source": "guitar_notes/note.Gs2",
+      "sink": "hid/key.right",
+      "enabled": true,
+      "chain": [
+        {
+          "type": "hold",
+          "params": {
+            "ms": 100.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "nav_enter",
+      "source": "guitar_notes/note.As2",
+      "sink": "hid/key.enter",
+      "enabled": true,
+      "chain": [
+        {
+          "type": "hold",
+          "params": {
+            "ms": 100.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "nav_backspace",
+      "source": "guitar_notes/note.B2",
+      "sink": "hid/key.backspace",
+      "enabled": true,
+      "chain": [
+        {
+          "type": "hold",
+          "params": {
+            "ms": 100.0
           }
         }
       ]
