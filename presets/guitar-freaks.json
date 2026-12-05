@@ -1,6 +1,6 @@
 {
   "name": "guitar-freaks",
-  "description": "Guitar Freaks in DuckStation: each open-position note presses its fret keys and picks. Keys: R=q G=1 B=Right pick=j, wail=e+3. E2 open pick, A2 R, D3 G, G3 B, B3 R+G, E4 G+B, C4 R+B, F4 R+G+B; E5 (12th fret high E) wails. Low E frets 1-4 (F2 F#2 G2 G#2) are left/down/up/right (arrow keys); A string frets 1-2 are Start (A#2, Enter) and Select (B2, Backspace).",
+  "description": "Guitar Freaks in DuckStation: each open-position note presses its fret keys and picks. Keys: R=q G=w B=Right pick=j, wail=e+r. E2 open pick, A2 R, D3 G, G3 B, B3 R+G, E4 G+B, C4 R+B, F4 R+G+B; E5 (12th fret high E) wails. Low E frets 1-4 (F2 F#2 G2 G#2) are left/down/up/right (arrow keys); A string frets 1-2 are Start (A#2, Enter) and Select (B2, Backspace).",
   "requires": [
     {
       "id": "guitar_notes",
@@ -63,7 +63,7 @@
     {
       "id": "D3_G",
       "source": "guitar_notes/note.D3",
-      "sink": "hid/key.1",
+      "sink": "hid/key.w",
       "enabled": true,
       "chain": [
         {
@@ -133,7 +133,7 @@
     {
       "id": "B3_G",
       "source": "guitar_notes/note.B3",
-      "sink": "hid/key.1",
+      "sink": "hid/key.w",
       "enabled": true,
       "chain": [
         {
@@ -161,7 +161,7 @@
     {
       "id": "E4_G",
       "source": "guitar_notes/note.E4",
-      "sink": "hid/key.1",
+      "sink": "hid/key.w",
       "enabled": true,
       "chain": [
         {
@@ -259,7 +259,7 @@
     {
       "id": "F4_G",
       "source": "guitar_notes/note.F4",
-      "sink": "hid/key.1",
+      "sink": "hid/key.w",
       "enabled": true,
       "chain": [
         {
@@ -313,9 +313,9 @@
       ]
     },
     {
-      "id": "E5_wail_3",
+      "id": "E5_wail_r",
       "source": "guitar_notes/note.E5",
-      "sink": "hid/key.3",
+      "sink": "hid/key.r",
       "enabled": true,
       "chain": [
         {
