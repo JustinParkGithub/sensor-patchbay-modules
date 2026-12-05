@@ -1,0 +1,316 @@
+{
+  "name": "guitar-freaks",
+  "description": "Guitar Freaks in DuckStation: each open-position note presses a fret pattern and picks. Keys: R=j G=k B=l pick=n wail=m. E2 open pick, A2 R, D3 G, G3 B, B3 R+G, E4 G+B, C4 R+B, F4 R+G+B; E5 (12th fret high E) wails. Bind j k l n m in DuckStation's controller settings.",
+  "requires": [
+    {
+      "id": "guitar_notes",
+      "kind": "source",
+      "types": [
+        "guitar_notes"
+      ]
+    },
+    {
+      "id": "hid",
+      "kind": "sink",
+      "types": [
+        "hid"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "E2_pick",
+      "source": "guitar_notes/note.E2",
+      "sink": "hid/key.n",
+      "enabled": true,
+      "chain": [
+        {
+          "type": "hold",
+          "params": {
+            "ms": 60.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "A2_R",
+      "source": "guitar_notes/note.A2",
+      "sink": "hid/key.j",
+      "enabled": true,
+      "chain": [
+        {
+          "type": "hold",
+          "params": {
+            "ms": 150.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "A2_pick",
+      "source": "guitar_notes/note.A2",
+      "sink": "hid/key.n",
+      "enabled": true,
+      "chain": [
+        {
+          "type": "hold",
+          "params": {
+            "ms": 60.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "D3_G",
+      "source": "guitar_notes/note.D3",
+      "sink": "hid/key.k",
+      "enabled": true,
+      "chain": [
+        {
+          "type": "hold",
+          "params": {
+            "ms": 150.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "D3_pick",
+      "source": "guitar_notes/note.D3",
+      "sink": "hid/key.n",
+      "enabled": true,
+      "chain": [
+        {
+          "type": "hold",
+          "params": {
+            "ms": 60.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "G3_B",
+      "source": "guitar_notes/note.G3",
+      "sink": "hid/key.l",
+      "enabled": true,
+      "chain": [
+        {
+          "type": "hold",
+          "params": {
+            "ms": 150.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "G3_pick",
+      "source": "guitar_notes/note.G3",
+      "sink": "hid/key.n",
+      "enabled": true,
+      "chain": [
+        {
+          "type": "hold",
+          "params": {
+            "ms": 60.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "B3_R",
+      "source": "guitar_notes/note.B3",
+      "sink": "hid/key.j",
+      "enabled": true,
+      "chain": [
+        {
+          "type": "hold",
+          "params": {
+            "ms": 150.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "B3_G",
+      "source": "guitar_notes/note.B3",
+      "sink": "hid/key.k",
+      "enabled": true,
+      "chain": [
+        {
+          "type": "hold",
+          "params": {
+            "ms": 150.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "B3_pick",
+      "source": "guitar_notes/note.B3",
+      "sink": "hid/key.n",
+      "enabled": true,
+      "chain": [
+        {
+          "type": "hold",
+          "params": {
+            "ms": 60.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "E4_G",
+      "source": "guitar_notes/note.E4",
+      "sink": "hid/key.k",
+      "enabled": true,
+      "chain": [
+        {
+          "type": "hold",
+          "params": {
+            "ms": 150.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "E4_B",
+      "source": "guitar_notes/note.E4",
+      "sink": "hid/key.l",
+      "enabled": true,
+      "chain": [
+        {
+          "type": "hold",
+          "params": {
+            "ms": 150.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "E4_pick",
+      "source": "guitar_notes/note.E4",
+      "sink": "hid/key.n",
+      "enabled": true,
+      "chain": [
+        {
+          "type": "hold",
+          "params": {
+            "ms": 60.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "C4_R",
+      "source": "guitar_notes/note.C4",
+      "sink": "hid/key.j",
+      "enabled": true,
+      "chain": [
+        {
+          "type": "hold",
+          "params": {
+            "ms": 150.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "C4_B",
+      "source": "guitar_notes/note.C4",
+      "sink": "hid/key.l",
+      "enabled": true,
+      "chain": [
+        {
+          "type": "hold",
+          "params": {
+            "ms": 150.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "C4_pick",
+      "source": "guitar_notes/note.C4",
+      "sink": "hid/key.n",
+      "enabled": true,
+      "chain": [
+        {
+          "type": "hold",
+          "params": {
+            "ms": 60.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "F4_R",
+      "source": "guitar_notes/note.F4",
+      "sink": "hid/key.j",
+      "enabled": true,
+      "chain": [
+        {
+          "type": "hold",
+          "params": {
+            "ms": 150.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "F4_G",
+      "source": "guitar_notes/note.F4",
+      "sink": "hid/key.k",
+      "enabled": true,
+      "chain": [
+        {
+          "type": "hold",
+          "params": {
+            "ms": 150.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "F4_B",
+      "source": "guitar_notes/note.F4",
+      "sink": "hid/key.l",
+      "enabled": true,
+      "chain": [
+        {
+          "type": "hold",
+          "params": {
+            "ms": 150.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "F4_pick",
+      "source": "guitar_notes/note.F4",
+      "sink": "hid/key.n",
+      "enabled": true,
+      "chain": [
+        {
+          "type": "hold",
+          "params": {
+            "ms": 60.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "E5_wail",
+      "source": "guitar_notes/note.E5",
+      "sink": "hid/key.m",
+      "enabled": true,
+      "chain": [
+        {
+          "type": "hold",
+          "params": {
+            "ms": 300.0
+          }
+        }
+      ]
+    }
+  ]
+}

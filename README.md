@@ -37,6 +37,7 @@ Each module's own README (where it has one) covers its wiring, pairing and ports
 | `glove-mouse` | move your hand to move the cursor. Bend all four fingers to left-click, `bend.2`+`bend.3` to right-click, and hold `bend.0`+`bend.1` while tilting your hand up/down to scroll (the cursor holds still while `bend.0` or `bend.1` is bent) | `glove`, `hid` |
 | `guitar-fretboard` | first position: frets 1–3 run down the keyboard, one column per string (`q a z` = low E … `y h n` = high E); open strings are `u i o p j k`; A4 / A#4 / B4 / D5 are the arrow keys; C#6 toggles PANIC | `guitar_notes`, `hid` |
 | `guitar-ps4` | guitar as a PS4-style pad on the keyboard, first position: low E = mouse up/down/left/right, A = left stick (WASD), D = L1/L2/L3, G = Share/Options/Touchpad, B = R1/R2/R3, high E = △○×□ (`i l k j`) | `guitar_notes`, `hid` |
+| `guitar-freaks` | Guitar Freaks in DuckStation: each open-position note presses its fret keys and picks (`j k l` = R/G/B, `n` = pick). E2 open, A2 R, D3 G, G3 B, B3 R+G, E4 G+B, C4 R+B, F4 R+G+B; E5 (12th fret high E) wails (`m`). Bind those keys in DuckStation's controller settings | `guitar_notes`, `hid` |
 
 The controller presets cycle to the next preset on the Guide (Xbox / PS / Home)
 button, except `controller-mouse-keyboard`, which uses Back.
